@@ -1,0 +1,252 @@
+/* ─── Base ─────────────────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0f0f1a;
+  color: #e0e0e0;
+}
+
+.popup {
+  padding: 16px;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.logo {
+  font-size: 18px;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #43a047;
+}
+
+.toggle-label.off {
+  color: #888;
+}
+
+/* ─── Toggle Switch ───────────────────────────────────────────────── */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #333;
+  border-radius: 22px;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #888;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+  background-color: #1a73e8;
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(18px);
+  background-color: #fff;
+}
+
+/* ─── Score Section ───────────────────────────────────────────────── */
+.score-section {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.score-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 3px solid;
+}
+
+.score-circle.green {
+  border-color: #43a047;
+  background: rgba(67, 160, 71, 0.1);
+}
+
+.score-circle.yellow {
+  border-color: #fbc02d;
+  background: rgba(251, 192, 45, 0.1);
+}
+
+.score-circle.red {
+  border-color: #e53935;
+  background: rgba(229, 57, 53, 0.1);
+}
+
+.score-number {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.score-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.confidence-label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.confidence-label.low { color: #43a047; }
+.confidence-label.medium { color: #fbc02d; }
+.confidence-label.high { color: #e53935; }
+
+.page-url {
+  font-size: 11px;
+  color: #888;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Signal Breakdown ────────────────────────────────────────────── */
+.signals-section {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.signal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-bottom: 1px solid #2a2a3e;
+}
+
+.signal-row:last-child {
+  border-bottom: none;
+}
+
+.signal-name {
+  font-size: 12px;
+  color: #bbb;
+}
+
+.signal-score {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  min-width: 24px;
+  text-align: right;
+}
+
+.signal-score.active {
+  color: #fbc02d;
+}
+
+/* ─── Override Section ────────────────────────────────────────────── */
+.override-section {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.override-hint {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.archive-btn {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, #e65100, #ff6d00);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.3px;
+}
+
+.archive-btn:hover {
+  background: linear-gradient(135deg, #bf360c, #e65100);
+  transform: scale(1.01);
+}
+
+.archive-btn:active {
+  background: linear-gradient(135deg, #a62d00, #bf360c);
+  transform: scale(0.99);
+}

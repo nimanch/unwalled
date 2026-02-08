@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unwalled</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <div class="header">
+      <div class="title">
+        <span class="logo">📰</span>
+        <span>Unwalled</span>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle">
+          <input type="checkbox" id="toggle" checked>
+          <span class="slider"></span>
+        </label>
+        <span id="toggle-label" class="toggle-label">ON</span>
+      </div>
+    </div>
+
+    <!-- Score Display -->
+    <div class="score-section">
+      <div class="score-display">
+        <div id="score-circle" class="score-circle green">
+          <span id="score-number" class="score-number">0</span>
+        </div>
+        <div class="score-info">
+          <div id="confidence-label" class="confidence-label low">Low Confidence</div>
+          <div id="page-url" class="page-url">No page detected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signal Breakdown -->
+    <div class="signals-section">
+      <div class="section-title">Signal Breakdown</div>
+      <div class="signal-row">
+        <span class="signal-name">Schema.org / JSON-LD</span>
+        <span id="sig-jsonld" class="signal-score">0</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-name">Meta Tags</span>
+        <span id="sig-meta" class="signal-score">0</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-name">DOM / Overlay</span>
+        <span id="sig-dom" class="signal-score">0</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-name">Content Truncation</span>
+        <span id="sig-truncation" class="signal-score">0</span>
+      </div>
+      <div class="signal-row">
+        <span class="signal-name">SDK / Cookies</span>
+        <span id="sig-sdk" class="signal-score">0</span>
+      </div>
+    </div>
+
+    <!-- Manual Override -->
+    <div class="override-section">
+      <div class="section-title">Manual Override</div>
+      <div class="override-hint">Detection wrong? Force redirect to archive.is</div>
+      <button id="archive-btn" class="archive-btn">
+        🗄️ Redirect
+      </button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

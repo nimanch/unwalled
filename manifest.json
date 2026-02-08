@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Unwalled",
+  "version": "1.0.0",
+  "description": "Dynamically detects paywalled articles and redirects through archive.is for seamless reading.",
+  "permissions": ["storage", "activeTab", "tabs", "scripting", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-detect.js"],
+      "run_at": "document_idle",
+      "exclude_matches": [
+        "*://archive.is/*",
+        "*://archive.today/*",
+        "*://archive.ph/*"
+      ]
+    },
+    {
+      "matches": [
+        "*://archive.is/*",
+        "*://archive.today/*",
+        "*://archive.ph/*"
+      ],
+      "js": ["content-archive.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
